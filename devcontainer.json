@@ -1,0 +1,26 @@
+{
+  "name": "IT-Projekt",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "runArgs": [
+    "-it",
+    "--env", "DISPLAY",
+    "--privileged",
+    "-e", "XAUTHORITY=/tmp/.Xauthority",
+    "-v", "${localEnv:HOME}/.Xauthority:/tmp/.Xauthority",
+    "-v", "/tmp/.X11-unix:/tmp/.X11-unix",
+    "-v", "/dev:/dev",
+    "--net", "host",
+    "--pid", "host",
+    "--user", "user",
+    "--device", "/dev/dri:/dev/dri",
+    "--device", "/dev:/dev",
+    "--gpus=all",
+    "--env=NVIDIA_DRIVER_CAPABILITIES=all",
+    "--group-add=44",
+    "--group-add=992"
+  ]
+}
