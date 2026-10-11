@@ -22,6 +22,7 @@ RUN echo "installing ros jazzy" \
         iproute2 \
         net-tools \
         wget \
+        ssh\
     && add-apt-repository universe \
     && apt-get update \
 ########################################################
