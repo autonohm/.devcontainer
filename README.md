@@ -10,9 +10,11 @@
 git clone git@github.com:autonohm/.devcontainer.git
 ```
 
-2. Open the workspace root as Folder in VS-Code. A Popup should appear in the bottom right corner, click on 'Reopen in Container'. If the Popup does not show up, open Commands (`ctrl + shift + p`) and run `Dev Containers: Reopen in Container` (You might need to build on the first time)
+2. Change the `UID` and `GID` Environment variables at the top of the [Dockerfile](./Dockerfile)to the ones of your user (check with `id` command)
 
-3. On the Host, run:
+3. Open the workspace root as Folder in VS-Code. A Popup should appear in the bottom right corner, click on 'Reopen in Container'. If the Popup does not show up, open Commands (`ctrl + shift + p`) and run `Dev Containers: Reopen in Container` (You might need to build on the first time)
+
+4. On the Host, run:
 ```bash
 xhost +local:docker
 ```
