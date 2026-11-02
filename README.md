@@ -10,13 +10,21 @@
 git clone git@github.com:autonohm/.devcontainer.git
 ```
 
-2. Open the workspace root as Folder in VS-Code. A Popup should appear in the bottom right corner, click on 'Reopen in Container'. If the Popup does not show up, open Commands (`ctrl + shift + p`) and run `Dev Containers: Reopen in Coantainer` (You might need to build on the first time)
+2. Switch to the branch with the desired Version
+```bash
+git switch <branch_name>
+```
 
-3. Once inside the Container, run
+3. Change the `UID` and `GID` Environment variables at the top of the [Dockerfile](./Dockerfile)to the ones of your user (check with `id` command)
+
+4. Open the workspace root as Folder in VS-Code. A Popup should appear in the bottom right corner, click on 'Reopen in Container'. If the Popup does not show up, open Commands (`ctrl + shift + p`) and run `Dev Containers: Reopen in Container` (You might need to build on the first time)
+
+5. On the Host, run:
+```bash
+xhost +local:docker
 ```
-sudo chown -R user .
-```
-to grant Read and Write access inside the Container (only needed once)
+this grants the container access to open windows like rviz  
+**this has to be executed every time you log in** so consider adding it to startup scripts
 
 # Important Notice
 

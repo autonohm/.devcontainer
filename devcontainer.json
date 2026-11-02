@@ -1,5 +1,5 @@
 {
-  "name": "IT-Projekt",
+  "name": "Ubuntu26 - ROS2-lyrical",
   "build": {
     "dockerfile": "Dockerfile"
   },
@@ -18,7 +18,7 @@
     "--user", "user",
     "--device", "/dev/dri:/dev/dri",
     "--device", "/dev:/dev",
-    "--gpus=all",
+    //"--gpus=all",
     "--env=NVIDIA_DRIVER_CAPABILITIES=all",
     "--group-add=44",
     "--group-add=992"

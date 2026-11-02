@@ -5,10 +5,12 @@ SHELL ["/bin/bash", "-c"]
 ENV UBUNTU_DISTRO=resolute
 ENV ROS_DISTRO=lyrical
 ENV USER=user
+ENV UID=1000
+ENV GID=1000
 ENV DEBIAN_FRONTEND=noninteractive
 
 USER root
-RUN echo "installing ros jazzy" \
+RUN echo "installing ros lyrical" \
     && apt-get update \
     && apt-get install -q -y --no-install-recommends \
         apt-utils \
@@ -52,18 +54,27 @@ RUN \
     apt-get update \
     && apt-get -y upgrade
 
-# write source commands to .bashrc -> no need to source afterwards
-RUN \
-########################################################
-# Add non root user for development.
-    useradd --create-home --shell /bin/bash $USER \
-    && echo "$USER ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers \
-    && /sbin/usermod -aG sudo $USER \
-########################################################
-# Add exports and sources to bash rc for easy handling.
-    && echo "source /opt/ros/$ROS_DISTRO/setup.bash" >> /home/$USER/.bashrc \
-    && echo "source /workspace/install/setup.bash" >> /home/$USER/.bashrc \
-########################################################
+# write source commands to .bashrc -> no need to source afterwards; also create user with the UID provided to grant RW permission to files
+RUN set -eux \
+    && existing_user="$(getent passwd "$UID" | cut -d: -f1 || true)" \
+    && if [ -n "$existing_user" ]; then \
+        userdel --remove "$existing_user" || userdel "$existing_user"; \
+    fi \
+    && existing_group="$(getent group "$GID" | cut -d: -f1 || true)" \
+    && if [ -n "$existing_group" ]; then \
+        groupdel "$existing_group"; \
+    fi \
+    && groupadd --gid "$GID" "$USER" \
+    && useradd --uid "$UID" --gid "$GID" \
+        --create-home --shell /bin/bash "$USER" \
+    && usermod --append --groups sudo "$USER" \
+    && echo "$USER ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/$USER" \
+    && chmod 0440 "/etc/sudoers.d/$USER" \
+# bashrc entries:
+    && echo "source /opt/ros/$ROS_DISTRO/setup.bash" >> "/home/$USER/.bashrc" \
+    && echo "source /workspace/install/setup.bash" >> "/home/$USER/.bashrc" \
+    && echo "source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash" >> "/home/$USER/.bashrc" \
+# ########################################################
 # Force Gazebo to use Nvidia Graphics card.
     # && echo "export __GLX_VENDOR_LIBRARY_NAME=nvidia" >> /home/$USER/.bashrc \
     # && echo "export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json" >> /home/$USER/.bashrc \
