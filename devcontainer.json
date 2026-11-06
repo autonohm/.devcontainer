@@ -22,5 +22,16 @@
     "--env=NVIDIA_DRIVER_CAPABILITIES=all",
     "--group-add=44",
     "--group-add=992"
-  ]
+  ],
+  "customizations": {
+    "vscode": {
+        "extensions": [
+            "ms-vscode.cpp-devtools",
+            "ms-vscode.cmake-tools",
+            "ms-vscode.cpptools",
+            "ms-vscode.cpptools"
+
+        ]
+    }
+  }
 }
