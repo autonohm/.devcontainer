@@ -12,6 +12,7 @@ git clone git@github.com:autonohm/.devcontainer.git
 
 2. Switch to the branch with the desired Version
 ```bash
+cd .devcontainer
 git switch <branch_name>
 ```
 
